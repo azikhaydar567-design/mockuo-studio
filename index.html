@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup Studio — Professional Device Mockups</title>
+<meta name="description" content="Place your website screenshots inside realistic device mockups and export high quality images." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="dark">
+
+  <div class="app-shell">
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="20" height="13" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">Mockup<strong>Studio</strong></span>
+      </div>
+
+      <nav class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.4"/><path d="M12 19.1v2.4"/><path d="M4.2 4.2l1.7 1.7"/><path d="M18.1 18.1l1.7 1.7"/><path d="M2.5 12h2.4"/><path d="M19.1 12h2.4"/><path d="M4.2 19.8l1.7-1.7"/><path d="M18.1 5.9l1.7-1.7"/></g></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn btn-ghost" id="resetBtn">Reset</button>
+        <button class="btn btn-primary" id="exportBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Export
+        </button>
+      </nav>
+    </header>
+
+    <div class="workspace">
+
+      <!-- ============ LEFT PANEL ============ -->
+      <aside class="panel panel-left">
+
+        <section class="panel-section">
+          <h3 class="section-title">Upload</h3>
+          <div class="upload-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload screenshot">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <div class="upload-content" id="uploadContent">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 16V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 9l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <p><strong>Click to upload</strong> or drag &amp; drop</p>
+              <span>PNG, JPG, WEBP up to 20MB</span>
+            </div>
+            <img id="uploadThumb" class="upload-thumb" alt="" hidden />
+          </div>
+          <button class="btn btn-subtle btn-block" id="replaceImgBtn" hidden>Replace image</button>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">Device</h3>
+          <div class="device-grid" id="deviceGrid">
+            <button class="device-card active" data-device="laptop">
+              <svg width="30" height="22" viewBox="0 0 30 22" fill="none"><rect x="4" y="1" width="22" height="15" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M1 19.5h28l-2.3-3.5H3.3L1 19.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span>Laptop</span>
+            </button>
+            <button class="device-card" data-device="desktop">
+              <svg width="28" height="24" viewBox="0 0 28 24" fill="none"><rect x="2" y="1.5" width="24" height="15.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 20.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 17v3.5" stroke="currentColor" stroke-width="1.6"/><path d="M7 22.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Desktop</span>
+            </button>
+            <button class="device-card" data-device="smartphone">
+              <svg width="16" height="26" viewBox="0 0 16 26" fill="none"><rect x="1" y="1" width="14" height="24" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M6 22.3h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Phone</span>
+            </button>
+            <button class="device-card" data-device="tablet">
+              <svg width="20" height="26" viewBox="0 0 20 26" fill="none"><rect x="1" y="1" width="18" height="24" rx="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="22" r="1" fill="currentColor"/></svg>
+              <span>Tablet</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">Frame color</h3>
+          <div class="swatch-row" id="frameColorRow">
+            <button class="swatch active" data-frame="#1b1d22" style="background:#1b1d22" title="Space Gray"></button>
+            <button class="swatch" data-frame="#e8e8ea" style="background:#e8e8ea" title="Silver"></button>
+            <button class="swatch" data-frame="#2b2420" style="background:#2b2420" title="Midnight"></button>
+            <button class="swatch" data-frame="#d4af7a" style="background:#d4af7a" title="Gold"></button>
+            <button class="swatch" data-frame="#39414a" style="background:#39414a" title="Slate"></button>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- ============ CANVAS CENTER ============ -->
+      <main class="stage">
+        <div class="stage-inner">
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="mockCanvas" width="1600" height="1200"></canvas>
+            <div class="empty-hint" id="emptyHint">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p>Upload a screenshot to start building your mockup</p>
+            </div>
+          </div>
+        </div>
+        <div class="zoom-controls">
+          <span id="canvasDims">1600 × 1200</span>
+        </div>
+      </main>
+
+      <!-- ============ RIGHT PANEL ============ -->
+      <aside class="panel panel-right">
+
+        <section class="panel-section">
+          <h3 class="section-title">Background</h3>
+          <div class="tab-row" id="bgTabs">
+            <button class="tab active" data-bgtab="solid">Solid</button>
+            <button class="tab" data-bgtab="gradient">Gradient</button>
+            <button class="tab" data-bgtab="pattern">Pattern</button>
+          </div>
+
+          <div class="bg-pane" data-bgpane="solid">
+            <div class="swatch-row">
+              <button class="swatch active" data-bg="#0f1115" style="background:#0f1115"></button>
+              <button class="swatch" data-bg="#ffffff" style="background:#ffffff"></button>
+              <button class="swatch" data-bg="#f4f1ea" style="background:#f4f1ea"></button>
+              <button class="swatch" data-bg="#1e2a45" style="background:#1e2a45"></button>
+              <button class="swatch" data-bg="#172a1c" style="background:#172a1c"></button>
+              <button class="swatch" data-bg="#2a1530" style="background:#2a1530"></button>
+            </div>
+            <label class="field-label">Custom color
+              <input type="color" id="solidColorPicker" value="#0f1115" />
+            </label>
+          </div>
+
+          <div class="bg-pane" data-bgpane="gradient" hidden>
+            <div class="gradient-grid" id="gradientGrid">
+              <button class="grad-swatch active" data-g1="#4f46e5" data-g2="#06b6d4" data-angle="135" style="background:linear-gradient(135deg,#4f46e5,#06b6d4)"></button>
+              <button class="grad-swatch" data-g1="#ec4899" data-g2="#f97316" data-angle="135" style="background:linear-gradient(135deg,#ec4899,#f97316)"></button>
+              <button class="grad-swatch" data-g1="#10b981" data-g2="#3b82f6" data-angle="135" style="background:linear-gradient(135deg,#10b981,#3b82f6)"></button>
+              <button class="grad-swatch" data-g1="#7c3aed" data-g2="#db2777" data-angle="135" style="background:linear-gradient(135deg,#7c3aed,#db2777)"></button>
+              <button class="grad-swatch" data-g1="#0f172a" data-g2="#334155" data-angle="135" style="background:linear-gradient(135deg,#0f172a,#334155)"></button>
+              <button class="grad-swatch" data-g1="#f59e0b" data-g2="#ef4444" data-angle="135" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></button>
+            </div>
+            <div class="field-row">
+              <label class="field-label">Color 1 <input type="color" id="gradColor1" value="#4f46e5" /></label>
+              <label class="field-label">Color 2 <input type="color" id="gradColor2" value="#06b6d4" /></label>
+            </div>
+            <label class="field-label">Angle <span class="val" id="gradAngleVal">135°</span>
+              <input type="range" id="gradAngle" min="0" max="360" value="135" />
+            </label>
+          </div>
+
+          <div class="bg-pane" data-bgpane="pattern" hidden>
+            <div class="pattern-grid" id="patternGrid">
+              <button class="pattern-swatch active" data-pattern="dots">Dots</button>
+              <button class="pattern-swatch" data-pattern="grid">Grid</button>
+              <button class="pattern-swatch" data-pattern="diagonal">Lines</button>
+              <button class="pattern-swatch" data-pattern="waves">Waves</button>
+              <button class="pattern-swatch" data-pattern="none">None</button>
+            </div>
+            <label class="field-label">Base color
+              <input type="color" id="patternBaseColor" value="#11131a" />
+            </label>
+            <label class="field-label">Accent color
+              <input type="color" id="patternAccentColor" value="#3a3f52" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">Image transform</h3>
+          <label class="field-label">Scale <span class="val" id="scaleVal">100%</span>
+            <input type="range" id="scaleRange" min="50" max="200" value="100" />
+          </label>
+          <div class="field-row">
+            <label class="field-label">Position X <span class="val" id="posXVal">0</span>
+              <input type="range" id="posXRange" min="-100" max="100" value="0" />
+            </label>
+            <label class="field-label">Position Y <span class="val" id="posYVal">0</span>
+              <input type="range" id="posYRange" min="-100" max="100" value="0" />
+            </label>
+          </div>
+          <label class="field-label">Alignment
+            <select id="alignSelect">
+              <option value="cover">Fill (cover)</option>
+              <option value="contain">Fit (contain)</option>
+              <option value="top">Align top</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">Effects</h3>
+          <label class="field-label">Corner radius <span class="val" id="radiusVal">14px</span>
+            <input type="range" id="radiusRange" min="0" max="48" value="14" />
+          </label>
+          <label class="field-label">Shadow intensity <span class="val" id="shadowVal">55%</span>
+            <input type="range" id="shadowRange" min="0" max="100" value="55" />
+          </label>
+          <label class="field-label">Scene padding <span class="val" id="paddingVal">90px</span>
+            <input type="range" id="paddingRange" min="0" max="220" value="90" />
+          </label>
+          <label class="toggle-row">
+            <span>Reflection</span>
+            <input type="checkbox" id="reflectionToggle" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="section-title">Export</h3>
+          <div class="tab-row" id="formatTabs">
+            <button class="tab active" data-format="png">PNG</button>
+            <button class="tab" data-format="jpg">JPG</button>
+          </div>
+          <label class="field-label" id="qualityField" hidden>Quality <span class="val" id="qualityVal">92%</span>
+            <input type="range" id="qualityRange" min="10" max="100" value="92" />
+          </label>
+          <label class="field-label">Resolution
+            <select id="resSelect">
+              <option value="1">1x (1600×1200)</option>
+              <option value="1.5">1.5x (2400×1800)</option>
+              <option value="2" selected>2x (3200×2400)</option>
+            </select>
+          </label>
+          <button class="btn btn-primary btn-block" id="exportBtn2">Download mockup</button>
+        </section>
+
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
